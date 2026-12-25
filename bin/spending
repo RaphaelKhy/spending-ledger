@@ -1,0 +1,3 @@
+#!/bin/sh
+# Spending Ledger CLI. TypeScript run directly by Node 24 (no build step).
+exec node --disable-warning=ExperimentalWarning "$(dirname "$0")/../src/cli.ts" "$@"

@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+
+# never commit anyone's own data
+*.sqlite
+web-dataset.json
+*.csv
+!starter-rules/*.csv
+checks.md
+*.pdf
+
+.taste-skill/

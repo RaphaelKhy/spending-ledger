@@ -1,0 +1,21 @@
+category,group,emoji,color
+Groceries,Essentials,🛒,green
+Housing,Essentials,🏠,olive
+Utilities and phone,Essentials,💡,teal
+Insurance,Essentials,🛡️,slate
+Car,Essentials,🚗,amber
+Transportation,Essentials,🚕,amber
+Health,Essentials,💊,teal
+Fees and interest,Essentials,🧾,brown
+Taxes,Essentials,🏛️,slate
+Restaurants and cafes,Lifestyle,🍜,orange
+Shopping,Lifestyle,🛍️,pink
+Electronics,Lifestyle,💻,blue
+Home and furniture,Lifestyle,🛋️,olive
+Subscriptions and software,Lifestyle,📺,red
+Entertainment and outings,Lifestyle,🎟️,amber
+Travel,Lifestyle,✈️,blue
+Personal care and fitness,Lifestyle,💪,pink
+Gifts and donations,Lifestyle,🎁,red
+Education,Lifestyle,📚,brown
+Other,Lifestyle,,

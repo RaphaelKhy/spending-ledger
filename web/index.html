@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Spending Ledger</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // apply the saved theme before first paint, so dark mode never flashes light
+      try {
+        // ?theme=light|dark|system sets the saved appearance (handy for screenshots)
+        var asked = new URLSearchParams(location.search).get('theme');
+        if (asked === 'light' || asked === 'dark' || asked === 'system') {
+          var saved = JSON.parse(localStorage.getItem('spending-ledger:prefs') || '{}');
+          saved.theme = asked; // change only the theme; keep the other saved preferences
+          localStorage.setItem('spending-ledger:prefs', JSON.stringify(saved));
+        }
+        var t = JSON.parse(localStorage.getItem('spending-ledger:prefs') || '{}').theme || 'system';
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

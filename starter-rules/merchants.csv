@@ -1,0 +1,285 @@
+merchant_id,name,default_category
+1-800-flowers,1-800-Flowers,Gifts and donations
+1password,1Password,Subscriptions and software
+7-eleven,7-Eleven,Groceries
+aaa,AAA,Car
+ace-hardware,Ace Hardware,Home and furniture
+adidas,Adidas,Shopping
+adobe,Adobe,Subscriptions and software
+advance-auto-parts,Advance Auto Parts,Car
+airbnb,Airbnb,Travel
+alaska-airlines,Alaska Airlines,Travel
+albertsons,Albertsons,Groceries
+aldi,Aldi,Groceries
+allstate,Allstate,Insurance
+amazon,Amazon,Shopping
+amazon-prime,Amazon Prime,Subscriptions and software
+amc-theatres,AMC Theatres,Entertainment and outings
+american-airlines,American Airlines,Travel
+amtrak,Amtrak,Transportation
+anytime-fitness,Anytime Fitness,Personal care and fitness
+apple,Apple,Electronics
+applebees,Applebee's,Restaurants and cafes
+arbys,Arby's,Restaurants and cafes
+arco,ARCO,Car
+at-and-t,AT&T,Utilities and phone
+atm-cash,ATM cash,Other
+audible,Audible,Subscriptions and software
+autozone,AutoZone,Car
+avis,Avis,Travel
+banana-republic,Banana Republic,Shopping
+bank-fees,Bank and card fees,Fees and interest
+barnes-and-noble,Barnes & Noble,Shopping
+bath-and-body-works,Bath & Body Works,Shopping
+best-buy,Best Buy,Electronics
+best-western,Best Western,Travel
+big-lots,Big Lots,Shopping
+bjs-wholesale,BJ's Wholesale,Groceries
+booking-com,Booking.com,Travel
+bp,BP,Car
+budget,Budget,Travel
+buffalo-wild-wings,Buffalo Wild Wings,Restaurants and cafes
+burger-king,Burger King,Restaurants and cafes
+burlington,Burlington,Shopping
+canva,Canva,Subscriptions and software
+card-interest,Card interest,Fees and interest
+caseys,Casey's,Car
+chargepoint,ChargePoint,Car
+chatgpt-openai,ChatGPT (OpenAI),Subscriptions and software
+cheesecake-factory,Cheesecake Factory,Restaurants and cafes
+chevron,Chevron,Car
+chick-fil-a,Chick-fil-A,Restaurants and cafes
+chilis,Chili's,Restaurants and cafes
+chipotle,Chipotle,Restaurants and cafes
+cinemark,Cinemark,Entertainment and outings
+circle-k,Circle K,Groceries
+citgo,Citgo,Car
+claude-anthropic,Claude (Anthropic),Subscriptions and software
+cold-stone,Cold Stone,Restaurants and cafes
+comcast-xfinity,Comcast Xfinity,Utilities and phone
+conoco,Conoco,Car
+costco,Costco,Groceries
+coursera,Coursera,Education
+cox,Cox,Utilities and phone
+cracker-barrel,Cracker Barrel,Restaurants and cafes
+crate-and-barrel,Crate & Barrel,Home and furniture
+culvers,Culver's,Restaurants and cafes
+cvs,CVS,Health
+dairy-queen,Dairy Queen,Restaurants and cafes
+dave-and-busters,Dave & Buster's,Entertainment and outings
+dell,Dell,Electronics
+delta,Delta,Travel
+dennys,Denny's,Restaurants and cafes
+dicks-sporting-goods,Dick's Sporting Goods,Shopping
+discount-tire,Discount Tire,Car
+disney-plus,Disney+,Subscriptions and software
+dollar-general,Dollar General,Shopping
+dollar-tree,Dollar Tree,Shopping
+dominos,Domino's,Restaurants and cafes
+doordash,DoorDash,Restaurants and cafes
+dropbox,Dropbox,Subscriptions and software
+dunkin,Dunkin',Restaurants and cafes
+dutch-bros,Dutch Bros,Restaurants and cafes
+ebay,eBay,Shopping
+electrify-america,Electrify America,Car
+enterprise,Enterprise,Travel
+equinox,Equinox,Personal care and fitness
+etsy,Etsy,Shopping
+eventbrite,Eventbrite,Entertainment and outings
+evgo,EVgo,Car
+expedia,Expedia,Travel
+exxon,Exxon,Car
+family-dollar,Family Dollar,Shopping
+fandango,Fandango,Entertainment and outings
+fedex-office,FedEx Office,Shopping
+firestone,Firestone,Car
+five-below,Five Below,Shopping
+five-guys,Five Guys,Restaurants and cafes
+food-lion,Food Lion,Groceries
+foot-locker,Foot Locker,Shopping
+fred-meyer,Fred Meyer,Groceries
+freetaxusa,FreeTaxUSA,Taxes
+frontier,Frontier,Travel
+gamestop,GameStop,Electronics
+gap,Gap,Shopping
+geico,Geico,Insurance
+giant-eagle,Giant Eagle,Groceries
+gofundme,GoFundMe,Gifts and donations
+google-one,Google One,Subscriptions and software
+great-clips,Great Clips,Personal care and fitness
+greyhound,Greyhound,Transportation
+grubhub,Grubhub,Restaurants and cafes
+h-and-m,H&M,Shopping
+h-and-r-block,H&R Block,Taxes
+h-e-b,H-E-B,Groceries
+harbor-freight,Harbor Freight,Home and furniture
+harris-teeter,Harris Teeter,Groceries
+hbo-max,HBO Max,Subscriptions and software
+hertz,Hertz,Travel
+hilton,Hilton,Travel
+hobby-lobby,Hobby Lobby,Shopping
+holiday-inn,Holiday Inn,Travel
+home-depot,Home Depot,Home and furniture
+homegoods,HomeGoods,Home and furniture
+hotels-com,Hotels.com,Travel
+hulu,Hulu,Subscriptions and software
+hy-vee,Hy-Vee,Groceries
+hyatt,Hyatt,Travel
+ihop,IHOP,Restaurants and cafes
+ikea,IKEA,Home and furniture
+in-n-out,In-N-Out,Restaurants and cafes
+insomnia-cookies,Insomnia Cookies,Restaurants and cafes
+instacart,Instacart,Groceries
+irs,IRS,Taxes
+jack-in-the-box,Jack in the Box,Restaurants and cafes
+jamba,Jamba,Restaurants and cafes
+jcpenney,JCPenney,Shopping
+jersey-mikes,Jersey Mike's,Restaurants and cafes
+jetblue,JetBlue,Travel
+jiffy-lube,Jiffy Lube,Car
+jimmy-johns,Jimmy John's,Restaurants and cafes
+kfc,KFC,Restaurants and cafes
+kohls,Kohl's,Shopping
+krispy-kreme,Krispy Kreme,Restaurants and cafes
+kroger,Kroger,Groceries
+la-fitness,LA Fitness,Personal care and fitness
+labcorp,Labcorp,Health
+lemonade,Lemonade,Insurance
+liberty-mutual,Liberty Mutual,Insurance
+lidl,Lidl,Groceries
+linkedin,LinkedIn,Subscriptions and software
+little-caesars,Little Caesars,Restaurants and cafes
+loves,Love's,Car
+lowes,Lowe's,Home and furniture
+lululemon,Lululemon,Shopping
+lyft,Lyft,Transportation
+macys,Macy's,Shopping
+marathon,Marathon,Car
+marriott,Marriott,Travel
+marshalls,Marshalls,Shopping
+mcdonalds,McDonald's,Restaurants and cafes
+meijer,Meijer,Groceries
+menards,Menards,Home and furniture
+michaels,Michaels,Shopping
+microsoft,Microsoft,Subscriptions and software
+mint-mobile,Mint Mobile,Utilities and phone
+netflix,Netflix,Subscriptions and software
+new-york-times,New York Times,Subscriptions and software
+newegg,Newegg,Electronics
+nike,Nike,Shopping
+nintendo,Nintendo,Entertainment and outings
+nordstrom,Nordstrom,Shopping
+office-depot,Office Depot,Shopping
+old-navy,Old Navy,Shopping
+olive-garden,Olive Garden,Restaurants and cafes
+orangetheory,Orangetheory,Personal care and fitness
+oreilly-auto-parts,O'Reilly Auto Parts,Car
+outback-steakhouse,Outback Steakhouse,Restaurants and cafes
+panda-express,Panda Express,Restaurants and cafes
+panera-bread,Panera Bread,Restaurants and cafes
+papa-johns,Papa Johns,Restaurants and cafes
+paramount-plus,Paramount+,Subscriptions and software
+parking,Parking,Car
+peacock,Peacock,Subscriptions and software
+peets-coffee,Peet's Coffee,Restaurants and cafes
+petco,Petco,Shopping
+petsmart,PetSmart,Shopping
+phillips-66,Phillips 66,Car
+piggly-wiggly,Piggly Wiggly,Groceries
+pizza-hut,Pizza Hut,Restaurants and cafes
+planet-fitness,Planet Fitness,Personal care and fitness
+playstation,PlayStation,Entertainment and outings
+popeyes,Popeyes,Restaurants and cafes
+pottery-barn,Pottery Barn,Home and furniture
+priceline,Priceline,Travel
+progressive,Progressive,Insurance
+publix,Publix,Groceries
+qdoba,Qdoba,Restaurants and cafes
+quiktrip,QuikTrip,Car
+racetrac,RaceTrac,Car
+raising-canes,Raising Cane's,Restaurants and cafes
+ralphs,Ralphs,Groceries
+red-cross,Red Cross,Gifts and donations
+red-lobster,Red Lobster,Restaurants and cafes
+regal,Regal,Entertainment and outings
+rei,REI,Shopping
+rite-aid,Rite Aid,Health
+ross,Ross,Shopping
+safeway,Safeway,Groceries
+sams-club,Sam's Club,Groceries
+samsung,Samsung,Electronics
+sephora,Sephora,Personal care and fitness
+shake-shack,Shake Shack,Restaurants and cafes
+sheetz,Sheetz,Car
+shell,Shell,Car
+shoprite,ShopRite,Groceries
+smashburger,Smashburger,Restaurants and cafes
+sonic-drive-in,Sonic Drive-In,Restaurants and cafes
+southwest,Southwest,Travel
+spectrum,Spectrum,Utilities and phone
+speedway,Speedway,Car
+spirit,Spirit,Travel
+spotify,Spotify,Subscriptions and software
+sprouts,Sprouts,Groceries
+staples,Staples,Shopping
+starbucks,Starbucks,Restaurants and cafes
+state-farm,State Farm,Insurance
+steam,Steam,Entertainment and outings
+stop-and-shop,Stop & Shop,Groceries
+stubhub,StubHub,Entertainment and outings
+subway,Subway,Restaurants and cafes
+sunoco,Sunoco,Car
+supercuts,Supercuts,Personal care and fitness
+sweetgreen,Sweetgreen,Restaurants and cafes
+t-j-maxx,T.J. Maxx,Shopping
+t-mobile,T-Mobile,Utilities and phone
+taco-bell,Taco Bell,Restaurants and cafes
+target,Target,Shopping
+temu,Temu,Shopping
+tesla-supercharger,Tesla Supercharger,Car
+texaco,Texaco,Car
+texas-roadhouse,Texas Roadhouse,Restaurants and cafes
+ticketmaster,Ticketmaster,Entertainment and outings
+tim-hortons,Tim Hortons,Restaurants and cafes
+topgolf,Topgolf,Entertainment and outings
+tractor-supply,Tractor Supply,Home and furniture
+trader-joes,Trader Joe's,Groceries
+turbotax,TurboTax,Taxes
+turo,Turo,Travel
+uber,Uber,Transportation
+uber-eats,Uber Eats,Restaurants and cafes
+udemy,Udemy,Education
+ulta,Ulta,Personal care and fitness
+union-76,Union 76,Car
+uniqlo,Uniqlo,Shopping
+united,United,Travel
+ups-store,UPS Store,Other
+usaa,USAA,Insurance
+usps,USPS,Other
+valero,Valero,Car
+verizon,Verizon,Utilities and phone
+victorias-secret,Victoria's Secret,Shopping
+vrbo,Vrbo,Travel
+waffle-house,Waffle House,Restaurants and cafes
+walgreens,Walgreens,Health
+walmart,Walmart,Shopping
+warby-parker,Warby Parker,Health
+wawa,Wawa,Car
+wayfair,Wayfair,Home and furniture
+wegmans,Wegmans,Groceries
+wendys,Wendy's,Restaurants and cafes
+west-elm,West Elm,Home and furniture
+whataburger,Whataburger,Restaurants and cafes
+whole-foods,Whole Foods,Groceries
+williams-sonoma,Williams-Sonoma,Home and furniture
+winco-foods,WinCo Foods,Groceries
+wingstop,Wingstop,Restaurants and cafes
+winn-dixie,Winn-Dixie,Groceries
+xbox,Xbox,Entertainment and outings
+ymca,YMCA,Personal care and fitness
+youtube-premium,YouTube Premium,Subscriptions and software
+zappos,Zappos,Shopping
+zara,Zara,Shopping
+zaxbys,Zaxby's,Restaurants and cafes
+zocdoc,Zocdoc,Health
+zoom,Zoom,Subscriptions and software

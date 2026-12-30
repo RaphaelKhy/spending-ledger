@@ -468,7 +468,7 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .ct-side { display: grid; gap: var(--gap); }
 .panel-desc { margin: -8px 0 8px; font-size: var(--fs-small); line-height: 20px; color: var(--muted); max-width: 60ch; }
 .edit-list { display: grid; }
-.edit-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 104px 132px 32px; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; }
+.edit-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 104px 132px 48px; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; }
 .edit-row.tagrow { grid-template-columns: 40px minmax(0, 1fr) 132px 32px; }
 .edit-row + .edit-row { border-top: 1px solid var(--rule); }
 .usage { display: grid; justify-items: end; gap: 0; font-size: var(--fs-small); line-height: 20px; white-space: nowrap; text-decoration: none; }
@@ -541,7 +541,7 @@ a.usage:hover b { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- tablet band: the sidebar folds into a top bar ---------- */
 /* Layouts follow the room the canvas really has, not the window: from 1024px up the sidebar takes
    240px of it, so a 1024px tablet has a 720px canvas, the same as a 768px one without the sidebar. */
-@container canvas (max-width: 975px) {
+@container canvas (max-width: 1103px) {
   .ct-grid { grid-template-columns: minmax(0, 1fr); }
 }
 /* below a 1104px canvas the rail's cards move above the table as a row: what bills next comes first */
@@ -616,7 +616,7 @@ a.usage:hover b { text-decoration: underline; text-underline-offset: 3px; }
   .table-head .total .value { font-size: 20px; line-height: 28px; }
   .rec-sum .big { font-size: 28px; line-height: 36px; }
   /* the name is the identity: on a phone the usage figures give way to it (they are one tap away on Transactions) */
-  .edit-row { grid-template-columns: 40px minmax(0, 1fr) 32px 32px; gap: 10px; }
+  .edit-row { grid-template-columns: 40px minmax(0, 1fr) 32px 48px; gap: 10px; }
   .edit-row.tagrow { grid-template-columns: 40px minmax(0, 1fr) 32px; }
   .edit-row .usage { display: none; }
   .add-row { grid-template-columns: 40px minmax(0, 1fr) auto; }

@@ -5,7 +5,7 @@ import { useStore, type Theme } from './lib/store';
 import { dayLong } from './lib/format';
 import { BrandMark, CardMark, Toaster } from './components/ui';
 import { DemoBadge } from './components/DemoBadge';
-import { isDemoBuild, repoUrl, usingLedger } from './data/source';
+import { isDemoBuild, usingLedger } from './data/source';
 import { Overview } from './screens/Overview';
 import { Transactions } from './screens/Transactions';
 import { Recurring } from './screens/Recurring';
@@ -28,7 +28,7 @@ const readFolded = (): string[] => { try { const v = JSON.parse(localStorage.get
 
 export function App() {
   const route = useRoute();
-  const { ledger, hasEdits, resetAll, theme, setTheme } = useStore();
+  const { ledger, theme, setTheme } = useStore();
   const [menu, setMenu] = useState(false);
   const [folded, setFolded] = useState(readFolded);
   const toggleFold = (id: string) => {
@@ -94,19 +94,8 @@ export function App() {
           </div>
         ))}
         <div className="sidebar-foot">
-          <p className="stamp">
-            Statements through {dayLong(ledger.through)}.{' '}
-            {usingLedger
-              ? 'From your parsed statements.'
-              : isDemoBuild
-                ? 'Sample data — edits save in this browser.'
-                : 'Sample data until the ledger is parsed.'}
-          </p>
-          {isDemoBuild && (hasEdits || repoUrl) && (
-            <div className="demo-foot-links">
-              {repoUrl && <a className="card-link" href={repoUrl} target="_blank" rel="noreferrer">GitHub</a>}
-              {hasEdits && <button type="button" className="card-link" onClick={resetAll}>Reset edits</button>}
-            </div>
+          {!isDemoBuild && (
+            <p className="stamp">Statements through {dayLong(ledger.through)}. {usingLedger ? 'From your parsed statements.' : 'Sample data until the ledger is parsed.'}</p>
           )}
           <div className="segmented" role="group" aria-label="Appearance">
             {(['light', 'dark', 'system'] as Theme[]).map((t) => (

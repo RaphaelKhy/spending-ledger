@@ -674,6 +674,3 @@ a.usage:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .demo-pop-copy { font-size: var(--fs-meta); line-height: 18px; color: var(--muted); }
 .demo-pop-actions { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
 .demo-pop-actions .btn svg { width: 14px; height: 14px; }
-.demo-foot-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-.demo-foot-links .card-link { font-size: var(--fs-meta); color: var(--muted); }
-.demo-foot-links .card-link:hover { color: var(--text); }

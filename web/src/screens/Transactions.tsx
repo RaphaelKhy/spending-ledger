@@ -63,7 +63,7 @@ export function Transactions() {
   const [custom, setCustom] = useState(!!(f.from || f.to) && !monthMatch && !yearMatch);
   // dates changed from outside the Dates control (Back, a link): show what the URL says
   useEffect(() => { setCustom(!!(f.from || f.to) && !monthMatch && !yearMatch); }, [f.from, f.to]);
-  const dateValue = yearMatch ? `y${yearMatch}` : monthMatch ?? (custom || f.from || f.to ? 'custom' : '');
+  const dateValue = custom ? 'custom' : yearMatch ? `y${yearMatch}` : monthMatch ?? (f.from || f.to ? 'custom' : '');
 
   const filtered = useMemo(() => {
     const out = filterTxs(ledger.txs, f);

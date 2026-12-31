@@ -195,8 +195,8 @@ export function applyOps(ops: readonly Op[], l: Ledger, dir = RULES_DIR, renames
           f.merchants.push({ merchant_id: id, name: o.merchant, default_category: name });
           if (alias) Object.assign(alias, next); else f.aliases.push(next);
         }
-        if (othersCaught) notices.push(`Only these were moved: a rule for this description would also catch ${othersCaught === 1 ? '1 other transaction' : `${othersCaught.toLocaleString('en-US')} other transactions`}, so new ones from ${o.merchant} won't follow.`);
-        else if (tooShort) notices.push(`New ones from ${o.merchant} won't follow: the description is too short to make a rule from.`);
+        if (othersCaught) notices.push(`Only moved these. A rule would also match ${othersCaught === 1 ? '1 other transaction' : `${othersCaught.toLocaleString('en-US')} other transactions`}.`);
+        else if (tooShort) notices.push(`Only moved these. Description is too short for a rule.`);
         // the merchant decides now: drop the rows' own categories and exclusions; rows that aren't
         // spending become spending
         for (const t of rows) {

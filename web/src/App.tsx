@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, History as HistoryIcon, LayoutDashboard, Menu, ReceiptText, Repeat, Settings as SettingsIcon, Tags, X } from 'lucide-react';
 import { useRoute, href } from './lib/router';
 import { useStore, type Theme } from './lib/store';
-import { dayLong, monthShort } from './lib/format';
+import { dayLong } from './lib/format';
 import { BrandMark, CardMark, Toaster } from './components/ui';
 import { DemoBadge } from './components/DemoBadge';
 import { isDemoBuild, repoUrl, usingLedger } from './data/source';
@@ -57,8 +57,6 @@ export function App() {
     return () => document.removeEventListener('keydown', k);
   }, [menu]);
 
-  const first = ledger.months[0], last = ledger.months[ledger.months.length - 1];
-
   return (
     <div className="app">
       <header className="mobilebar">
@@ -71,7 +69,6 @@ export function App() {
       <aside className={`sidebar${menu ? ' open' : ''}`} id="sidebar" aria-label="Main">
         <button className="btn ghost icon close" type="button" aria-label="Close menu" onClick={() => setMenu(false)}><X aria-hidden="true" /></button>
         <a className="brand" href={href('/')}><BrandMark /><span className="brand-name">Spending Ledger</span></a>
-        <p className="scope">{monthShort(first)}{'\u00a0'}{first.slice(0, 4)} – {monthShort(last)}{'\u00a0'}{last.slice(0, 4)}</p>
         {isDemoBuild && <div className="sidebar-demo"><DemoBadge /></div>}
         <nav className="nav" aria-label="Screens">
           {SCREENS.map(({ path, label, icon: Icon }) => (

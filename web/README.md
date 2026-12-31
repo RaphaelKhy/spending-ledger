@@ -20,7 +20,7 @@ npm run build:demo && npm run preview:demo
 
 `npm run build` puts the ledger it finds into `dist/`, so never publish a build made on a computer that has yours.
 `npm run build:demo` always leaves out `web-dataset.json`, uses relative asset paths (`base: './'`), and adds
-the dismissible interactive demo guide (`.github/workflows/pages.yml` publishes it to GitHub Pages).
+a quiet `Demo` pill with reset and GitHub links (`.github/workflows/pages.yml` publishes it to GitHub Pages).
 
 ## Data
 

@@ -123,7 +123,7 @@ function ledger(): Plugin {
         if (inFlight === 0 && changedDuringEdit) { changedDuringEdit = false; reloadUnlessOurs(); }
         restartIfStale();
         // the dataset is already JSON text: splice it in rather than parse and serialize 1–2 MB again
-        if (reply.ok) send(200, `{"ok":true,"undoable":${reply.undoable ? 'true' : 'false'},"dataset":${reply.dataset as string}}`);
+        if (reply.ok) send(200, `{"ok":true,"undoable":${reply.undoable ? 'true' : 'false'}${reply.notice ? `,"notice":${JSON.stringify(reply.notice)}` : ''},"dataset":${reply.dataset as string}}`);
         else send(422, { ok: false, error: reply.error });
       });
 

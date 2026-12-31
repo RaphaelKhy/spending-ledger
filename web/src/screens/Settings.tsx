@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Check, ChevronDown, Pipette } from 'lucide-react';
 import type { Card } from '../data/types';
 import { inkFor, useStore } from '../lib/store';
-import { serverEdits } from '../data/source';
+import { isDemoBuild, serverEdits } from '../data/source';
 import { plural } from '../lib/format';
 import { href } from '../lib/router';
 import { CardMark } from '../components/ui';
@@ -72,7 +72,14 @@ function CardRow({ card, uses }: { card: Card; uses: number }) {
 }
 
 const OPEN_KEY = 'spending-ledger:settings-open';
-const readOpen = (): string[] => { try { const v = JSON.parse(localStorage.getItem(OPEN_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+const readOpen = (): string[] => {
+  try {
+    const raw = localStorage.getItem(OPEN_KEY);
+    if (raw === null) return isDemoBuild ? ['cards'] : [];
+    const v = JSON.parse(raw);
+    return Array.isArray(v) ? v : [];
+  } catch { return isDemoBuild ? ['cards'] : []; }
+};
 
 /** a settings section that folds up; which ones are open is remembered in this browser */
 function Section({ id, title, meta, preview, children }: { id: string; title: string; meta?: ReactNode; preview?: ReactNode; children: ReactNode }) {

@@ -25,10 +25,11 @@ const BACKEND_DIRS = [fileURLToPath(new URL('../src/', import.meta.url))];
  * (the app already has that dataset from the reply). So `bin/spending rebuild` in a terminal still
  * refreshes an open page.
  */
-function ledger(): Plugin {
+function ledger(demo: boolean): Plugin {
   const file = process.env.SPENDING_WEB_DATASET ?? DEFAULT_DATASET;
+  // demo builds always use the mock dataset and never touch personal files on disk;
   // pointing the app at another file (e.g. a missing one, to see the mock) turns editing off
-  const editable = file === DEFAULT_DATASET;
+  const editable = !demo && file === DEFAULT_DATASET;
   const id = 'virtual:ledger-dataset';
   const resolved = `\0${id}`;
 
@@ -70,9 +71,11 @@ function ledger(): Plugin {
     resolveId: (source) => (source === id ? resolved : null),
     load(loadId) {
       if (loadId !== resolved) return null;
+      if (demo) return 'export default null;';
       return existsSync(file) ? `export default ${readFileSync(file, 'utf8')};` : 'export default null;';
     },
     configureServer(server: ViteDevServer) {
+      if (demo) return;
       const invalidate = () => { const mod = server.moduleGraph.getModuleById(resolved); if (mod) server.moduleGraph.invalidateModule(mod); };
       const reloadUnlessOurs = () => {
         const now = existsSync(file) ? readFileSync(file, 'utf8') : '';
@@ -134,9 +137,14 @@ function ledger(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), ledger()],
-  // a fixed port, so bookmarks and the settings saved in the browser keep working
-  server: { port: 5173, strictPort: true },
-  preview: { port: 4173 },
+export default defineConfig(({ mode }) => {
+  const demo = mode === 'demo' || process.env.SPENDING_DEMO === '1';
+  return {
+    // relative asset paths in demo builds so GitHub Pages project URLs (/repo/) and custom domains both work
+    base: demo ? (process.env.VITE_BASE ?? './') : '/',
+    plugins: [react(), ledger(demo)],
+    // a fixed port, so bookmarks and the settings saved in the browser keep working
+    server: { port: 5173, strictPort: true },
+    preview: { port: 4173 },
+  };
 });

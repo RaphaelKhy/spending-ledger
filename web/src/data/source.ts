@@ -13,6 +13,12 @@ const built = ledger?.transactions.length ? ledger : null;
 
 export const usingLedger = built !== null;
 
+/** True in GitHub Pages / standalone showcase demo builds (`vite --mode demo`). */
+export const isDemoBuild = import.meta.env.MODE === 'demo';
+
+/** Optional repository URL injected by GitHub Actions during Pages deployment. */
+export const repoUrl: string | null = (import.meta.env.VITE_REPO_URL as string | undefined)?.trim() || null;
+
 export const dataset: Dataset = built ?? mock;
 
 /**

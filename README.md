@@ -4,6 +4,9 @@ See where your money goes, on your own computer. Download the CSV files your ban
 Spending Ledger turns them into one ledger: sorted into categories by rules you control, and shown in a
 local web app, month over month and year over year. Nothing is uploaded, and it never connects to your bank.
 
+**[Try the live demo](https://raphaelkhy.github.io/spending-ledger/)** — interactive showcase with 6 years of
+sample transactions (every edit saves locally in your browser).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png">
   <img src="docs/screenshots/overview.png" alt="Overview: what a month cost, by category, against your average">

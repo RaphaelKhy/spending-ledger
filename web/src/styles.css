@@ -660,3 +660,30 @@ a.usage:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .note-form textarea { height: auto; min-height: 76px; padding: 8px 12px; line-height: 20px; resize: vertical; font: inherit; font-size: var(--fs-small); }
 .note-actions { display: flex; align-items: center; gap: 6px; }
 .note-actions .grow { flex: 1; }
+
+/* ---------- interactive demo showcase bar (demo builds only) ---------- */
+.demo-bar { margin-bottom: var(--gap); padding: 14px 20px; display: grid; gap: 12px; }
+.demo-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "badge hint actions"; align-items: center; gap: 8px 12px; }
+.demo-badge { grid-area: badge; justify-self: start; display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: var(--fs-meta); font-weight: 600; white-space: nowrap; }
+.demo-hint { grid-area: hint; min-width: 0; font-size: var(--fs-small); line-height: 20px; color: var(--muted); }
+.demo-actions { grid-area: actions; justify-self: end; display: flex; align-items: center; gap: 6px; flex: none; }
+.demo-actions .btn svg { width: 14px; height: 14px; }
+.demo-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--rule); }
+.demo-label { font-size: var(--fs-meta); color: var(--faint); margin-right: 2px; flex: none; }
+.demo-chip { display: inline-flex; align-items: center; gap: 5px; flex: none; height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--well); color: var(--text); font-size: var(--fs-meta); font-weight: 500; white-space: nowrap; transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease; }
+.demo-chip:hover { background: var(--active); border-color: var(--control); }
+.demo-chip svg { width: 13px; height: 13px; flex: none; }
+.demo-chip.done svg { color: var(--positive); }
+.demo-chip[aria-current="page"] { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.demo-chip[aria-current="page"].done svg { color: inherit; }
+.demo-foot-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.demo-foot-links .card-link { font-size: var(--fs-meta); color: var(--muted); }
+.demo-foot-links .card-link:hover { color: var(--text); }
+@container canvas (max-width: 640px) {
+  .demo-top { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "badge actions" "hint hint"; }
+}
+@media (max-width: 720px) {
+  .demo-bar { padding: 12px 16px; gap: 10px; }
+  .demo-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 10px 32px 2px 16px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .demo-chips::-webkit-scrollbar { display: none; }
+}

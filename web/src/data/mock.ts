@@ -99,12 +99,12 @@ const cardFor = (kind: Kind, d: string): string => (kind !== 'other' && d >= OPE
 
 type Row = Omit<Transaction, 'id'>;
 const rows: Row[] = [];
-function add(date: string | null, merchant: string, description: string, amount: number, cardId: string, categoryId: string, tagIds: string[] = []) {
+function add(date: string | null, merchant: string, description: string, amount: number, cardId: string, categoryId: string, tagIds: string[] = [], note?: string) {
   if (!date || date > THROUGH || date < FIRST) return;
-  rows.push({ date, merchant, description, amount: Math.round(amount * 100), cardId, categoryId, tagIds });
+  rows.push({ date, merchant, description, amount: Math.round(amount * 100), cardId, categoryId, tagIds, ...(note ? { note } : {}) });
 }
-const spend = (date: string | null, kind: Kind, merchant: string, description: string, amount: number, categoryId: string, tagIds: string[] = []) => {
-  if (date) add(date, merchant, description, amount, cardFor(kind, date), categoryId, tagIds);
+const spend = (date: string | null, kind: Kind, merchant: string, description: string, amount: number, categoryId: string, tagIds: string[] = [], note?: string) => {
+  if (date) add(date, merchant, description, amount, cardFor(kind, date), categoryId, tagIds, note);
 };
 
 const restaurants: [[string, string, number, number], number][] = [
@@ -220,15 +220,15 @@ for (let t = Date.parse('2021-01-08'); ; t += int(35, 42) * 86400000) {
 
 // one-offs
 spend('2021-04-17', 'other', 'Peloton', 'PELOTON* ACCESSORIES', 89.5, 'health');
-spend('2022-06-11', 'other', 'Apple Store', 'APPLE STORE', 1299, 'shopping');
+spend('2022-06-11', 'other', 'Apple Store', 'APPLE STORE', 1299, 'shopping', [], 'MacBook Air M2');
 spend('2024-11-29', 'other', 'Best Buy', 'BEST BUY 00011221', 449.99, 'shopping');
 spend('2026-01-24', 'other', 'IKEA', 'IKEA US', 214.37, 'home');
-spend('2026-03-14', 'other', 'Ticketmaster', 'TICKETMASTER*LCD SOUNDSYSTEM', 186.4, 'entertainment');
+spend('2026-03-14', 'other', 'Ticketmaster', 'TICKETMASTER*LCD SOUNDSYSTEM', 186.4, 'entertainment', [], 'LCD Soundsystem (2 tickets)');
 spend('2026-06-09', 'other', 'Apple Store', 'APPLE STORE', 179, 'shopping');
-spend('2026-06-12', 'other', 'Airbnb', `AIRBNB * ${code(10)}`, 486.2, 'travel');
+spend('2026-06-12', 'other', 'Airbnb', `AIRBNB * ${code(10)}`, 486.2, 'travel', [], 'Weekend cabin getaway');
 spend('2026-03-20', 'other', 'Etsy', 'ETSY.COM*MOONPRINTSHOP', 36.4, 'gifts');
 spend('2026-08-08', 'other', 'Bookshop.org', 'BOOKSHOP.ORG', 28.75, 'gifts');
-spend('2026-10-14', 'other', 'Etsy', 'ETSY.COM*CERAMICSBYJO', 52.1, 'gifts');
+spend('2026-10-14', 'other', 'Etsy', 'ETSY.COM*CERAMICSBYJO', 52.1, 'gifts', [], 'Housewarming bowls for Sam & Maya');
 
 // New apartment, August 2023
 const NA = ['new-apartment'];
@@ -245,11 +245,11 @@ for (const [d, name, desc, amt, cat] of move) spend(d, 'other', name, desc, amt,
 
 // Portugal trip, 10–19 May 2024, on Travel Card
 const PT = ['portugal'];
-const portugal: [string, string, string, number, string][] = [
+const portugal: [string, string, string, number, string, string?][] = [
   ['2024-02-12', 'TAP Air Portugal', 'TAP AIR PORTUGAL 0472156', 1212.8, 'travel'],
   ['2024-03-04', 'Memmo Alfama', 'BOOKING.COM MEMMO ALFAMA', 894.6, 'travel'],
   ['2024-05-10', 'Lisboa Viva', 'METRO LISBOA', 12.6, 'transport'],
-  ['2024-05-11', 'Pastéis de Belém', 'PASTEIS DE BELEM', 9.8, 'coffee'],
+  ['2024-05-11', 'Pastéis de Belém', 'PASTEIS DE BELEM', 9.8, 'coffee', 'Six warm tarts straight from the oven'],
   ['2024-05-11', 'Time Out Market', 'TIME OUT MARKET LISBOA', 42.3, 'dining'],
   ['2024-05-12', 'Palácio da Pena', 'PARQUES DE SINTRA', 44, 'entertainment'],
   ['2024-05-12', 'Uber', 'UBER *TRIP LISBOA', 18.4, 'transport'],
@@ -263,18 +263,18 @@ const portugal: [string, string, string, number, string][] = [
   ['2024-05-18', 'Pingo Doce', 'PINGO DOCE PORTO', 23.15, 'groceries'],
   ['2024-05-19', 'Relay', 'RELAY AEROPORTO LISBOA', 14.3, 'groceries'],
 ];
-for (const [d, name, desc, amt, cat] of portugal) add(d, name, desc, amt, 'travel', cat, PT);
+for (const [d, name, desc, amt, cat, note] of portugal) add(d, name, desc, amt, 'travel', cat, PT, note);
 
 // Home office, February 2026
 const HO = ['home-office'];
-spend('2026-02-07', 'other', 'Deskworks', 'DESKWORKS', 649, 'home', HO);
+spend('2026-02-07', 'other', 'Deskworks', 'DESKWORKS', 649, 'home', HO, 'Standing desk frame — 60×30 walnut');
 spend('2026-02-09', 'other', 'Amazon', `AMAZON MKTPL*${code(9)}`, 379.99, 'home', HO);
 spend('2026-02-11', 'other', 'Branch', 'BRANCH FURNITURE', 499, 'home', HO);
 spend('2026-02-16', 'other', 'Amazon', `AMAZON MKTPL*${code(9)}`, 89.99, 'home', HO);
 
 // Japan trip, 2–13 April 2026, all on Travel Card
 const JP = ['japan'];
-const japan: [string, string, string, number, string][] = [
+const japan: [string, string, string, number, string, string?][] = [
   ['2026-01-14', 'Japan Airlines', 'JAPAN AIRLINES 1312470551', 1486.4, 'travel'],
   ['2026-02-20', 'Hotel Gracery Shinjuku', 'BOOKING.COM HOTEL GRACERY', 684.2, 'travel'],
   ['2026-03-02', 'Japan Rail Pass', 'JAPAN RAIL PASS JRPASS.COM', 342, 'travel'],
@@ -292,11 +292,11 @@ const japan: [string, string, string, number, string][] = [
   ['2026-04-06', 'Mobile Suica', 'MOBILE SUICA', 20, 'transport'],
   ['2026-04-07', 'Gyukatsu Motomura', 'GYUKATSU MOTOMURA', 18.4, 'dining'],
   ['2026-04-07', 'Shibuya Sky', 'SHIBUYA SKY', 17.6, 'entertainment'],
-  ['2026-04-08', 'Ryokan Sakura', 'RYOKAN SAKURA KYOTO', 428, 'travel'],
+  ['2026-04-08', 'Ryokan Sakura', 'RYOKAN SAKURA KYOTO', 428, 'travel', 'Two nights in Higashiyama'],
   ['2026-04-08', 'Nishiki Market', 'NISHIKI MARKET KYOTO', 26.1, 'dining'],
   ['2026-04-09', '% Arabica', '% ARABICA ARASHIYAMA', 5.9, 'coffee'],
   ['2026-04-09', 'Lawson', 'LAWSON KYOTO', 9.15, 'groceries'],
-  ['2026-04-10', 'Kikunoi', 'KIKUNOI ROAN', 148, 'dining'],
+  ['2026-04-10', 'Kikunoi', 'KIKUNOI ROAN', 148, 'dining', 'Kaiseki dinner in Kyoto'],
   ['2026-04-10', 'Mobile Suica', 'MOBILE SUICA', 15, 'transport'],
   ['2026-04-11', 'Ippudo', 'IPPUDO GINZA', 13.2, 'dining'],
   ['2026-04-11', 'Itoya', 'ITOYA GINZA', 41.6, 'gifts'],
@@ -304,7 +304,7 @@ const japan: [string, string, string, number, string][] = [
   ['2026-04-12', '7-Eleven', 'SEVEN-ELEVEN TOKYO STN', 6.95, 'groceries'],
   ['2026-04-13', 'Fa-So-La Narita', 'FA-SO-LA NARITA', 54.8, 'gifts'],
 ];
-for (const [d, name, desc, amt, cat] of japan) add(d, name, desc, amt, 'travel', cat, JP);
+for (const [d, name, desc, amt, cat, note] of japan) add(d, name, desc, amt, 'travel', cat, JP, note);
 spend('2026-04-13', 'other', 'Uber', 'UBER *TRIP HELP.UBER.COM', 64.2, 'transport', JP);
 
 // Reimbursable: a conference most autumns, and client meals
@@ -334,7 +334,7 @@ for (const [d, kind, name, desc, amt, cat] of work) spend(d, kind, name, desc, a
 add('2026-09-19', 'KT Market', 'SQ *KT MARKET', 18.5, 'everyday', 'uncategorized');
 add('2026-09-27', 'VintageFnd', 'PAYPAL *VINTAGEFND', 42, 'everyday', 'uncategorized');
 add('2026-10-04', 'Stall 23', 'TST* STALL 23', 16.25, 'everyday', 'uncategorized');
-add('2026-10-11', 'Nomad Goods', 'SP * NOMAD GOODS', 69.95, 'everyday', 'uncategorized');
+add('2026-10-11', 'Nomad Goods', 'SP * NOMAD GOODS', 69.95, 'everyday', 'uncategorized', [], 'Leather phone case');
 add('2026-10-18', 'Market Stall Co', 'SQ *MARKET STALL CO', 23, 'grocery', 'uncategorized');
 add('2026-10-23', 'ParkWhiz', 'CKE*PARKWHIZ', 28, 'everyday', 'uncategorized');
 add('2026-10-29', 'Flea Market', 'POPUP*FLEA MARKET', 35, 'everyday', 'uncategorized');

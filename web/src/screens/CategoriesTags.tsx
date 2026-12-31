@@ -86,7 +86,7 @@ export function CategoriesTags() {
       <div className="title-row">
         <div>
           <h1>Categories &amp; Tags</h1>
-          <p className="sub">{plural(ledger.categories.length, 'category', 'categories')} and {plural(ledger.tags.length, 'tag')}, saved on this computer.{edited > 0 ? ` ${plural(edited, 'transaction')} edited by hand.` : ''}</p>
+          <p className="sub">{plural(ledger.categories.length, 'category', 'categories')} and {plural(ledger.tags.length, 'tag')}, saved {serverEdits ? 'on this computer' : 'in this browser'}.{edited > 0 ? ` ${plural(edited, 'transaction')} edited by hand.` : ''}</p>
         </div>
       </div>
 

@@ -4,3 +4,7 @@ declare module 'virtual:ledger-dataset' {
   const ledger: Dataset | null;
   export default ledger;
 }
+
+interface ImportMetaEnv {
+  readonly VITE_REPO_URL?: string;
+}

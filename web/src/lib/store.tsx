@@ -184,6 +184,8 @@ async function post(msg: object): Promise<Reply> {
 interface Store {
   ledger: Ledger;
   edits: Edits;
+  /** true when local browser edits differ from the loaded dataset (mock/demo mode only) */
+  hasEdits: boolean;
   toast: Toast | null;
   dismissToast: () => void;
   notify: (message: string) => void;
@@ -235,6 +237,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const ledger = useMemo(() => resolve(edits, data), [edits, data]);
   const latest = useRef(edits); latest.current = edits;
+  const hasEdits = useMemo(() => {
+    if (serverEdits) return false;
+    if (
+      Object.keys(edits.txCategory).length > 0 ||
+      Object.keys(edits.txTags).length > 0 ||
+      Object.keys(edits.merchantRules).length > 0
+    ) return true;
+    const baseTx = new Map(data.transactions.map((t) => [t.id, t]));
+    if (Object.entries(edits.txNote ?? {}).some(([id, note]) => note !== (baseTx.get(id)?.note ?? ''))) return true;
+    if (Object.entries(edits.cardArt ?? {}).some(([id, hex]) => hex !== null && hex !== data.cards.find((c) => c.id === id)?.art)) return true;
+    return JSON.stringify(edits.categories) !== JSON.stringify(data.categories) || JSON.stringify(edits.tags) !== JSON.stringify(data.tags);
+  }, [edits, data]);
 
   useEffect(() => { if (!serverEdits) persist(edits); }, [edits]);
 
@@ -306,7 +320,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     };
 
     return {
-      ledger, edits, toast, theme,
+      ledger, edits, hasEdits, toast, theme,
       dismissToast: () => setToast(null),
       notify: (message) => setToast({ id: Date.now(), message, undoable: false }),
       setTheme: setThemeState,
@@ -419,7 +433,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       resetAll: () => commit(fresh(data), 'All edits reset'),
     };
-  }, [edits, data, ledger, toast, theme, charts, commit, request]);
+  }, [edits, data, ledger, hasEdits, toast, theme, charts, commit, request]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

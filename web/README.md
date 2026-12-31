@@ -12,9 +12,15 @@ is "Groceries over time", `?merchant=Starbucks` or `?tag=…` likewise; clicking
 npm install
 npm run dev        # http://localhost:5173
 npm run build && npm run preview
+
+# Interactive showcase demo (always uses sample data, relative paths for GitHub Pages)
+npm run dev:demo
+npm run build:demo && npm run preview:demo
 ```
 
 `npm run build` puts the ledger it finds into `dist/`, so never publish a build made on a computer that has yours.
+`npm run build:demo` always leaves out `web-dataset.json`, uses relative asset paths (`base: './'`), and adds
+the dismissible interactive demo guide (`.github/workflows/pages.yml` publishes it to GitHub Pages).
 
 ## Data
 
